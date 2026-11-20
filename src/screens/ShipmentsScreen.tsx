@@ -5,11 +5,13 @@ import { FlatList, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { EmptyState } from '../components/EmptyState';
+import { ErrorState } from '../components/ErrorState';
+import { LoadingState } from '../components/LoadingState';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { SearchInput } from '../components/SearchInput';
 import { ShipmentCard } from '../components/ShipmentCard';
 import { StatusFilterChips } from '../components/StatusFilterChips';
-import { SHIPMENTS } from '../data/shipments';
+import { useShipments } from '../hooks/useShipments';
 import { useShipmentFilterStore } from '../store/shipmentFilterStore';
 import { useWatchlistStore } from '../store/watchlistStore';
 import { COLORS, SPACING } from '../theme/colors';
@@ -21,13 +23,15 @@ type ShipmentsNavigation = NativeStackNavigationProp<ShipmentsStackParamList, 'S
 export function ShipmentsScreen() {
   const navigation = useNavigation<ShipmentsNavigation>();
   const [query, setQuery] = useState('');
+  const { data, isPending, isError, isRefetching, refetch } = useShipments();
 
   const statusFilter = useShipmentFilterStore((state) => state.statusFilter);
   const setStatusFilter = useShipmentFilterStore((state) => state.setStatusFilter);
   const watchedIds = useWatchlistStore((state) => state.watchedIds);
   const toggleWatch = useWatchlistStore((state) => state.toggleWatch);
 
-  const filtered = SHIPMENTS.filter(
+  const shipments = data ?? [];
+  const filtered = shipments.filter(
     (shipment) =>
       (statusFilter === 'all' || shipment.status === statusFilter) &&
       matchesQuery(
@@ -39,11 +43,20 @@ export function ShipmentsScreen() {
       ),
   );
 
+  let emptyContent = <EmptyState message="No hay envíos que coincidan con tu búsqueda." />;
+  if (isPending) {
+    emptyContent = <LoadingState />;
+  } else if (isError) {
+    emptyContent = (
+      <ErrorState message="No se pudieron cargar los envíos." onRetry={() => refetch()} />
+    );
+  }
+
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <ScreenHeader
         title="Shipments"
-        subtitle={`${filtered.length} de ${SHIPMENTS.length} envíos`}
+        subtitle={`${filtered.length} de ${shipments.length} envíos`}
       >
         <SearchInput
           value={query}
@@ -65,7 +78,9 @@ export function ShipmentsScreen() {
         )}
         contentContainerStyle={styles.list}
         keyboardShouldPersistTaps="handled"
-        ListEmptyComponent={<EmptyState message="No hay envíos que coincidan con tu búsqueda." />}
+        refreshing={isRefetching}
+        onRefresh={() => refetch()}
+        ListEmptyComponent={emptyContent}
       />
     </SafeAreaView>
   );
