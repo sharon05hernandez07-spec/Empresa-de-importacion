@@ -2,9 +2,10 @@ import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { ActionButton } from '../components/ActionButton';
 import { DetailRow } from '../components/DetailRow';
-import { EmptyState } from '../components/EmptyState';
+import { ErrorState } from '../components/ErrorState';
+import { LoadingState } from '../components/LoadingState';
 import { StatusBadge } from '../components/StatusBadge';
-import { SHIPMENTS } from '../data/shipments';
+import { useShipment } from '../hooks/useShipments';
 import { useWatchlistStore } from '../store/watchlistStore';
 import { COLORS, SPACING } from '../theme/colors';
 import { TYPOGRAPHY } from '../theme/typography';
@@ -12,15 +13,23 @@ import type { ShipmentsStackScreenProps } from '../types/navigation';
 
 export function ShipmentDetailScreen({ route }: ShipmentsStackScreenProps<'ShipmentDetail'>) {
   const { shipmentId } = route.params;
-  const shipment = SHIPMENTS.find((item) => item.id === shipmentId);
+  const { data: shipment, isPending, isError, refetch } = useShipment(shipmentId);
 
   const watched = useWatchlistStore((state) => state.watchedIds.includes(shipmentId));
   const toggleWatch = useWatchlistStore((state) => state.toggleWatch);
 
-  if (!shipment) {
+  if (isPending) {
     return (
       <View style={styles.container}>
-        <EmptyState message="No se encontró el envío." />
+        <LoadingState />
+      </View>
+    );
+  }
+
+  if (isError || !shipment) {
+    return (
+      <View style={styles.container}>
+        <ErrorState message="No se pudo cargar el envío." onRetry={() => refetch()} />
       </View>
     );
   }
