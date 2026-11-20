@@ -12,7 +12,7 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "typecheck": "tsc --noEmit",
-    "api": "json-server --watch db.json --host 0.0.0.0 --port 3000"
+    "api": "json-server --watch db.json --host 0.0.0.0 --port 3001"
   },
   "dependencies": {
     "@react-navigation/bottom-tabs": "7.21.0",
