@@ -1,9 +1,10 @@
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useState } from 'react';
-import { FlatList, StyleSheet } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ActionButton } from '../components/ActionButton';
 import { EmptyState } from '../components/EmptyState';
 import { ErrorState } from '../components/ErrorState';
 import { LoadingState } from '../components/LoadingState';
@@ -64,6 +65,9 @@ export function ShipmentsScreen() {
           placeholder="Buscar por referencia, proveedor o país"
         />
         <StatusFilterChips value={statusFilter} onChange={setStatusFilter} />
+        <View style={styles.newButton}>
+          <ActionButton label="Nuevo envío" onPress={() => navigation.navigate('ShipmentCreate')} />
+        </View>
       </ScreenHeader>
       <FlatList
         data={filtered}
@@ -90,6 +94,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
+  },
+  newButton: {
+    marginTop: SPACING.md,
   },
   list: {
     paddingHorizontal: SPACING.md,

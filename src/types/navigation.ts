@@ -5,6 +5,8 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 export type ShipmentsStackParamList = {
   ShipmentsList: undefined;
   ShipmentDetail: { shipmentId: string };
+  ShipmentCreate: undefined;
+  ShipmentEdit: { shipmentId: string };
 };
 
 export type ProductsStackParamList = {

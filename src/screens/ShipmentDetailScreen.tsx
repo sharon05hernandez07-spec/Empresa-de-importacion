@@ -11,7 +11,7 @@ import { COLORS, SPACING } from '../theme/colors';
 import { TYPOGRAPHY } from '../theme/typography';
 import type { ShipmentsStackScreenProps } from '../types/navigation';
 
-export function ShipmentDetailScreen({ route }: ShipmentsStackScreenProps<'ShipmentDetail'>) {
+export function ShipmentDetailScreen({ route, navigation }: ShipmentsStackScreenProps<'ShipmentDetail'>) {
   const { shipmentId } = route.params;
   const { data: shipment, isPending, isError, refetch } = useShipment(shipmentId);
 
@@ -52,6 +52,12 @@ export function ShipmentDetailScreen({ route }: ShipmentsStackScreenProps<'Shipm
       <DetailRow label="ETA" value={shipment.eta} />
 
       <View style={styles.action}>
+        <ActionButton
+          label="Editar envío"
+          onPress={() => navigation.navigate('ShipmentEdit', { shipmentId: shipment.id })}
+        />
+      </View>
+      <View style={styles.secondaryAction}>
         <ActionButton
           label={watched ? 'Dejar de seguir' : 'Seguir envío'}
           variant={watched ? 'secondary' : 'primary'}
@@ -95,5 +101,8 @@ const styles = StyleSheet.create({
   },
   action: {
     marginTop: SPACING.lg,
+  },
+  secondaryAction: {
+    marginTop: SPACING.sm,
   },
 });
