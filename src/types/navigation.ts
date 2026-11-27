@@ -18,6 +18,7 @@ export type RootTabParamList = {
   ShipmentsTab: NavigatorScreenParams<ShipmentsStackParamList>;
   ProductsTab: NavigatorScreenParams<ProductsStackParamList>;
   WatchlistTab: undefined;
+  SettingsTab: undefined;
 };
 
 export type ShipmentsStackScreenProps<T extends keyof ShipmentsStackParamList> =

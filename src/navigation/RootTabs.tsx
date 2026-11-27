@@ -1,6 +1,7 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { StyleSheet, Text } from 'react-native';
 
+import { SettingsScreen } from '../screens/SettingsScreen';
 import { WatchlistScreen } from '../screens/WatchlistScreen';
 import { useWatchlistStore } from '../store/watchlistStore';
 import { COLORS } from '../theme/colors';
@@ -49,6 +50,16 @@ export function RootTabs() {
           tabBarBadge: watchedCount > 0 ? watchedCount : undefined,
           tabBarIcon: ({ focused }) => (
             <Text style={[styles.icon, !focused && styles.iconInactive]}>⭐</Text>
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="SettingsTab"
+        component={SettingsScreen}
+        options={{
+          title: 'Ajustes',
+          tabBarIcon: ({ focused }) => (
+            <Text style={[styles.icon, !focused && styles.iconInactive]}>⚙️</Text>
           ),
         }}
       />
