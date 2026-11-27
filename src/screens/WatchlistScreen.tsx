@@ -9,6 +9,7 @@ import { ErrorState } from '../components/ErrorState';
 import { LoadingState } from '../components/LoadingState';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { ShipmentCard } from '../components/ShipmentCard';
+import { usePreferences } from '../hooks/usePreferences';
 import { useShipments } from '../hooks/useShipments';
 import { useWatchlistStore } from '../store/watchlistStore';
 import { COLORS, SPACING } from '../theme/colors';
@@ -19,6 +20,7 @@ type WatchlistNavigation = BottomTabNavigationProp<RootTabParamList, 'WatchlistT
 export function WatchlistScreen() {
   const navigation = useNavigation<WatchlistNavigation>();
   const { data, isPending, isError, refetch } = useShipments();
+  const { compactMode } = usePreferences();
 
   const watchedIds = useWatchlistStore((state) => state.watchedIds);
   const toggleWatch = useWatchlistStore((state) => state.toggleWatch);
@@ -53,6 +55,7 @@ export function WatchlistScreen() {
           <ShipmentCard
             shipment={item}
             watched
+            compact={compactMode}
             onPress={() =>
               navigation.navigate('ShipmentsTab', {
                 screen: 'ShipmentDetail',
