@@ -11,6 +11,9 @@
     },
     "android": {
       "package": "com.importaciones.app"
-    }
+    },
+    "plugins": [
+      "expo-secure-store"
+    ]
   }
 }
