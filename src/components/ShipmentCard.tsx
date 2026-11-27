@@ -8,29 +8,42 @@ import { WatchStar } from './WatchStar';
 interface ShipmentCardProps {
   shipment: Shipment;
   watched: boolean;
+  compact?: boolean;
   onPress: () => void;
   onToggleWatch: () => void;
 }
 
-export function ShipmentCard({ shipment, watched, onPress, onToggleWatch }: ShipmentCardProps) {
+export function ShipmentCard({
+  shipment,
+  watched,
+  compact = false,
+  onPress,
+  onToggleWatch,
+}: ShipmentCardProps) {
   return (
     <Pressable
       onPress={onPress}
-      style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
+      style={({ pressed }) => [
+        styles.card,
+        compact && styles.cardCompact,
+        pressed && styles.cardPressed,
+      ]}
     >
-      <View style={styles.header}>
+      <View style={[styles.header, compact && styles.headerCompact]}>
         <Image source={{ uri: shipment.originFlagUrl }} style={styles.flag} />
         <View style={styles.headerText}>
           <Text style={styles.reference}>{shipment.reference}</Text>
-          <Text style={styles.supplier}>{shipment.supplier}</Text>
+          {!compact && <Text style={styles.supplier}>{shipment.supplier}</Text>}
         </View>
         <StatusBadge status={shipment.status} />
         <WatchStar watched={watched} onPress={onToggleWatch} />
       </View>
 
-      <Text style={styles.product}>
-        {shipment.quantity} × {shipment.product}
-      </Text>
+      {!compact && (
+        <Text style={styles.product}>
+          {shipment.quantity} × {shipment.product}
+        </Text>
+      )}
     </Pressable>
   );
 }
@@ -44,6 +57,10 @@ const styles = StyleSheet.create({
     padding: SPACING.md,
     marginBottom: SPACING.md,
   },
+  cardCompact: {
+    padding: SPACING.sm + 2,
+    marginBottom: SPACING.sm,
+  },
   cardPressed: {
     opacity: 0.8,
   },
@@ -51,6 +68,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: SPACING.sm,
+  },
+  headerCompact: {
+    marginBottom: 0,
   },
   flag: {
     width: 40,
