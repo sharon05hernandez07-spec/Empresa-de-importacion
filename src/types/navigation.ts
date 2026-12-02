@@ -19,6 +19,7 @@ export type RootTabParamList = {
   ProductsTab: NavigatorScreenParams<ProductsStackParamList>;
   WatchlistTab: undefined;
   SettingsTab: undefined;
+  ProfileTab: undefined;
 };
 
 export type ShipmentsStackScreenProps<T extends keyof ShipmentsStackParamList> =
@@ -32,3 +33,6 @@ export type ProductsStackScreenProps<T extends keyof ProductsStackParamList> =
     NativeStackScreenProps<ProductsStackParamList, T>,
     BottomTabScreenProps<RootTabParamList>
   >;
+export type AuthStackParamList = {
+  Login: undefined;
+};
