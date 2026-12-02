@@ -4,7 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { queryClient } from './src/api/queryClient';
-import { RootTabs } from './src/navigation/RootTabs';
+import { RootNavigator } from './src/navigation/RootNavigator';
 import { NAVIGATION_THEME } from './src/theme/navigation';
 
 export default function App() {
@@ -13,7 +13,7 @@ export default function App() {
       <SafeAreaProvider>
         <NavigationContainer theme={NAVIGATION_THEME}>
           <StatusBar style="light" />
-          <RootTabs />
+          <RootNavigator />
         </NavigationContainer>
       </SafeAreaProvider>
     </QueryClientProvider>

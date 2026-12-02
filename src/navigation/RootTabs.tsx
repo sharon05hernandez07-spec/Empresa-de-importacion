@@ -1,6 +1,7 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { StyleSheet, Text } from 'react-native';
 
+import { ProfileScreen } from '../screens/ProfileScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
 import { WatchlistScreen } from '../screens/WatchlistScreen';
 import { useWatchlistStore } from '../store/watchlistStore';
@@ -60,6 +61,16 @@ export function RootTabs() {
           title: 'Ajustes',
           tabBarIcon: ({ focused }) => (
             <Text style={[styles.icon, !focused && styles.iconInactive]}>⚙️</Text>
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="ProfileTab"
+        component={ProfileScreen}
+        options={{
+          title: 'Perfil',
+          tabBarIcon: ({ focused }) => (
+            <Text style={[styles.icon, !focused && styles.iconInactive]}>👤</Text>
           ),
         }}
       />
